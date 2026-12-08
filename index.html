@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehu ♥ Talu | Forever</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:#080808;
+ color:white;
+ text-align:center;
+ overflow-x:hidden;
+}
+.page{
+ display:none;
+ min-height:100vh;
+ padding:35px 18px;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+}
+.page.active{display:flex;animation:show .8s}
+@keyframes show{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.card{
+ width:100%;
+ max-width:480px;
+ padding:30px 20px;
+ background:linear-gradient(145deg,#1b1b1b,#100707);
+ border:1px solid #7d1529;
+ border-radius:24px;
+ box-shadow:0 0 30px #b0003030;
+}
+h1{color:#ff3157;font-size:34px}
+h2{color:#ff758e}
+p{line-height:1.8;color:#f4dce1;font-size:17px}
+.heart{
+ font-size:65px;
+ animation:beat 1s infinite;
+}
+@keyframes beat{
+ 50%{transform:scale(1.2)}
+}
+button{
+ background:#bd1238;
+ color:white;
+ border:1px solid #ff607c;
+ padding:13px 24px;
+ border-radius:30px;
+ margin:9px;
+ font-size:15px;
+ cursor:pointer;
+}
+button:hover{background:#ed3159}
+.photos{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:20px 0;
+}
+.photos img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ border-radius:15px;
+ border:1px solid #a92842;
+}
+.question{
+ background:#250c12;
+ padding:15px;
+ border-radius:16px;
+ margin:15px 0;
+ border:1px solid #70172c;
+}
+.answer{display:block;width:100%;margin:8px 0}
+#musicBtn{
+ position:fixed;
+ right:10px;
+ top:10px;
+ z-index:5;
+ font-size:12px;
+}
+.small{font-size:13px;color:#c78b98}
+</style>
+</head>
+
+<body>
+
+<!-- YOUR SONG: Upload song.mp3 -->
+<audio id="song" loop>
+ <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="music()">♫ Play Song</button>
+
+<!-- PAGE 1 -->
+<section class="page active" id="p1">
+<div class="card">
+<div class="heart">❤️</div>
+<p class="small">A SPECIAL DAY FOR TWO HEARTS</p>
+<h1>Mehu ♥ Talu</h1>
+<h2>Happy Anniversary</h2>
+<p>08 . 12 . 26</p>
+<p>
+Some stories are written in stars.<br>
+Ours is written in little moments. 🖤
+</p>
+<button onclick="next(2)">Open Our Story 💌</button>
+<p class="small">Made with love, just for us.</p>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="p2">
+<div class="card">
+<h1>Our Memories 📸</h1>
+<p>A little collection of our favourite moments.</p>
+
+<div class="photos">
+<img src="photo1.jpg" alt="Memory 1">
+<img src="photo2.jpg" alt="Memory 2">
+<img src="photo3.jpg" alt="Memory 3">
+<img src="photo4.jpg" alt="Memory 4">
+</div>
+
+<p>
+Not every moment is perfect,<br>
+but every memory is special. ❤️
+</p>
+<button onclick="next(3)">Next Page ➜</button>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="p3">
+<div class="card">
+<h1>Couple Quiz 😂❤️</h1>
+<p>Let's see how well you know us!</p>
+
+<div class="question">
+<p>1. Who is more dramatic?</p>
+<button class="answer" onclick="answer(this)">Mehu 😂</button>
+<button class="answer" onclick="answer(this)">Talu 🤣</button>
+</div>
+
+<div class="question">
+<p>2. Who gets angry faster?</p>
+<button class="answer" onclick="answer(this)">Mehu 😤</button>
+<button class="answer" onclick="answer(this)">Talu 😎</button>
+</div>
+
+<div class="question">
+<p>3. Who is the bigger baby?</p>
+<button class="answer" onclick="answer(this)">Mehu 🥺</button>
+<button class="answer" onclick="answer(this)">Talu 🐣</button>
+</div>
+
+<div class="question">
+<p>4. Who misses the other more?</p>
+<button class="answer" onclick="answer(this)">Mehu ❤️</button>
+<button class="answer" onclick="answer(this)">Talu ❤️</button>
+</div>
+
+<div class="question">
+<p>5. Who would win an argument?</p>
+<button class="answer" onclick="answer(this)">Mehu 👑</button>
+<button class="answer" onclick="answer(this)">Talu 😂</button>
+</div>
+
+<div class="question">
+<p>6. If we were stuck together for 24 hours?</p>
+<button class="answer" onclick="answer(this)">Nonstop talking 😂</button>
+<button class="answer" onclick="answer(this)">Nonstop fighting 🤣</button>
+</div>
+
+<div class="question">
+<p>7. Who is more likely to say "I love you" first?</p>
+<button class="answer" onclick="answer(this)">Mehu 💗</button>
+<button class="answer" onclick="answer(this)">Talu 💗</button>
+</div>
+
+<p id="quizResult"></p>
+<button onclick="next(4)">Enough Questions! ➜</button>
+</div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page" id="p4">
+<div class="card">
+<div class="heart">💌</div>
+<h1>Dear Talu...</h1>
+
+<div class="photos">
+<img src="photo5.jpg" alt="Our memory 5">
+<img src="photo6.jpg" alt="Our memory 6">
+</div>
+
+<p>
+You are part of my favourite memories,
+my silliest laughs and my sweetest moments.
+<br><br>
+I hope we keep collecting beautiful
+memories together.
+<br><br>
+More laughter, more adventures,
+more silly fights and endless love.
+<br><br>
+Happy Anniversary, Talu! ❤️
+<br><br>
+<strong>Forever Mehu & Talu 🖤</strong>
+</p>
+
+<button onclick="next(5)">Open Final Surprise 🎁</button>
+</div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page" id="p5">
+<div class="card">
+<div class="heart">🎁</div>
+<p class="small">ONE LAST QUESTION...</p>
+<h1>Do You Get Your Surprise?</h1>
+<p>You've reached the final page!</p>
+
+<button onclick="surprise()">YESSS! ❤️</button>
+<button onclick="surprise()">OBVIOUSLY! 😂</button>
+
+<div id="finalMessage"></div>
+</div>
+</section>
+
+<script>
+function next(n){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById('p'+n).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function music(){
+ let s=document.getElementById('song');
+ if(s.paused){
+  s.play();
+  document.getElementById('musicBtn').innerText="♫ Pause Song";
+ }else{
+  s.pause();
+  document.getElementById('musicBtn').innerText="♫ Play Song";
+ }
+}
+
+let count=0;
+function answer(btn){
+ if(btn.dataset.done)return;
+ btn.dataset.done="yes";
+ btn.style.background="#740c25";
+ count++;
+ document.getElementById('quizResult').innerText=
+ "Your answer is saved! 😂❤️ Total answered: "+count;
+}
+
+function surprise(){
+ document.getElementById('finalMessage').innerHTML=
+ `<h2> SURPRISEEEE! ❤️</h2>
+ <p>
+ Happy Anniversary Mehu ♥ Talu!<br><br>
+ Another beautiful chapter of our story.
+ May our days be filled with happiness,
+ laughter and unforgettable memories.<br><br>
+ You are my favourite notification,
+ favourite trouble and favourite person. 😂❤️<br><br>
+ <strong>LOVE YOU FOREVER! 🖤</strong>
+ </p>
+ <div class="heart">❤️</div>`;
+}
+</script>
+
+</body>
+</html>
